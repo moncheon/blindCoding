@@ -1,0 +1,348 @@
+/**
+ * BlindCoding IDE 스타일
+ *
+ * 고대비 테마 기본 적용
+ * 거미줄 레이아웃 시각화
+ */
+
+:root {
+  /* 고대비 색상 */
+  --bg-primary: #000000;
+  --bg-secondary: #1a1a1a;
+  --bg-active: #003366;
+  --text-primary: #ffffff;
+  --text-secondary: #cccccc;
+  --accent: #00ff00;
+  --error: #ff4444;
+  --warning: #ffaa00;
+
+  /* 크기 */
+  --header-height: 60px;
+  --status-height: 40px;
+  --font-size-base: 18px;
+  --font-size-large: 24px;
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: 'Pretendard', -apple-system, BlinkMacSystemFont, sans-serif;
+  font-size: var(--font-size-base);
+  background: var(--bg-primary);
+  color: var(--text-primary);
+  line-height: 1.6;
+}
+
+/* 포커스 스타일 - 명확하게 */
+:focus {
+  outline: 3px solid var(--accent);
+  outline-offset: 2px;
+}
+
+/* 스킵 네비게이션 */
+.skip-link {
+  position: absolute;
+  top: -100px;
+  left: 0;
+  background: var(--accent);
+  color: var(--bg-primary);
+  padding: 10px 20px;
+  z-index: 1000;
+  font-weight: bold;
+}
+
+.skip-link:focus {
+  top: 0;
+}
+
+/* 앱 컨테이너 */
+#root {
+  display: flex;
+  flex-direction: column;
+  height: 100vh;
+}
+
+/* 헤더 */
+.header {
+  height: var(--header-height);
+  background: var(--bg-secondary);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 20px;
+  border-bottom: 2px solid var(--accent);
+}
+
+.header h1 {
+  font-size: var(--font-size-large);
+  color: var(--accent);
+}
+
+.voice-status {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.voice-indicator {
+  width: 20px;
+  height: 20px;
+  border-radius: 50%;
+  background: #666;
+}
+
+.voice-indicator.listening {
+  background: var(--accent);
+  animation: pulse 1s infinite;
+}
+
+.voice-indicator.awake {
+  background: var(--warning);
+}
+
+@keyframes pulse {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.5; }
+}
+
+/* 메인 영역 - 거미줄 레이아웃 */
+.main-container {
+  flex: 1;
+  display: grid;
+  grid-template-columns: 1fr 2fr 1fr;
+  grid-template-rows: 1fr 2fr 1fr;
+  gap: 4px;
+  padding: 4px;
+  background: var(--bg-secondary);
+}
+
+/* 거미줄 각 방향 */
+.layout-panel {
+  background: var(--bg-primary);
+  border: 1px solid #333;
+  padding: 10px;
+  display: flex;
+  flex-direction: column;
+  transition: all 0.2s;
+}
+
+.layout-panel:focus-within,
+.layout-panel.active {
+  border-color: var(--accent);
+  box-shadow: 0 0 10px rgba(0, 255, 0, 0.3);
+}
+
+.layout-panel h2 {
+  font-size: var(--font-size-base);
+  color: var(--accent);
+  margin-bottom: 10px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.layout-panel h2 .direction {
+  font-size: 12px;
+  color: var(--text-secondary);
+}
+
+/* 그리드 위치 */
+.panel-north      { grid-column: 2; grid-row: 1; }
+.panel-north-east { grid-column: 3; grid-row: 1; }
+.panel-east       { grid-column: 3; grid-row: 2; }
+.panel-south-east { grid-column: 3; grid-row: 3; }
+.panel-south      { grid-column: 2; grid-row: 3; }
+.panel-south-west { grid-column: 1; grid-row: 3; }
+.panel-west       { grid-column: 1; grid-row: 2; }
+.panel-north-west { grid-column: 1; grid-row: 1; }
+.panel-center     { grid-column: 2; grid-row: 2; }
+
+/* 중앙 에디터는 특별히 강조 */
+.panel-center {
+  border: 2px solid var(--accent);
+}
+
+/* 상태 바 */
+.status-bar {
+  height: var(--status-height);
+  background: var(--bg-secondary);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 20px;
+  border-top: 1px solid #333;
+  font-size: 14px;
+}
+
+.status-left {
+  display: flex;
+  gap: 20px;
+}
+
+.status-item {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+}
+
+.status-item.error {
+  color: var(--error);
+}
+
+.status-item.warning {
+  color: var(--warning);
+}
+
+/* 버튼 */
+button {
+  background: var(--bg-secondary);
+  color: var(--text-primary);
+  border: 2px solid var(--accent);
+  padding: 10px 20px;
+  font-size: var(--font-size-base);
+  cursor: pointer;
+  transition: all 0.2s;
+}
+
+button:hover,
+button:focus {
+  background: var(--accent);
+  color: var(--bg-primary);
+}
+
+button:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+/* 기능 목록 */
+.feature-list {
+  list-style: none;
+  flex: 1;
+  overflow-y: auto;
+}
+
+.feature-item {
+  padding: 8px;
+  border-bottom: 1px solid #333;
+  cursor: pointer;
+}
+
+.feature-item:hover,
+.feature-item:focus {
+  background: var(--bg-active);
+}
+
+.feature-item .name {
+  font-weight: bold;
+}
+
+.feature-item .description {
+  font-size: 14px;
+  color: var(--text-secondary);
+}
+
+/* 음성 피드백 영역 */
+.voice-feedback {
+  position: fixed;
+  bottom: 60px;
+  left: 50%;
+  transform: translateX(-50%);
+  background: var(--bg-secondary);
+  border: 2px solid var(--accent);
+  padding: 15px 30px;
+  border-radius: 8px;
+  max-width: 80%;
+  text-align: center;
+  z-index: 100;
+}
+
+.voice-feedback.hidden {
+  display: none;
+}
+
+/* 도움말 오버레이 */
+.help-overlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: rgba(0, 0, 0, 0.9);
+  z-index: 1000;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 40px;
+}
+
+.help-content {
+  max-width: 800px;
+  max-height: 80vh;
+  overflow-y: auto;
+  background: var(--bg-secondary);
+  padding: 30px;
+  border: 2px solid var(--accent);
+  border-radius: 8px;
+}
+
+.help-content h2 {
+  color: var(--accent);
+  margin-bottom: 20px;
+}
+
+.help-section {
+  margin-bottom: 20px;
+}
+
+.help-section h3 {
+  color: var(--warning);
+  margin-bottom: 10px;
+}
+
+.shortcut-list {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  gap: 10px;
+}
+
+.shortcut-key {
+  background: var(--bg-primary);
+  padding: 5px 10px;
+  border-radius: 4px;
+  font-family: monospace;
+}
+
+/* 반응형 */
+@media (max-width: 768px) {
+  .main-container {
+    grid-template-columns: 1fr;
+    grid-template-rows: repeat(9, minmax(100px, auto));
+  }
+
+  .panel-north,
+  .panel-north-east,
+  .panel-east,
+  .panel-south-east,
+  .panel-south,
+  .panel-south-west,
+  .panel-west,
+  .panel-north-west,
+  .panel-center {
+    grid-column: 1;
+  }
+
+  .panel-center     { grid-row: 1; }
+  .panel-north      { grid-row: 2; }
+  .panel-north-east { grid-row: 3; }
+  .panel-east       { grid-row: 4; }
+  .panel-south-east { grid-row: 5; }
+  .panel-south      { grid-row: 6; }
+  .panel-south-west { grid-row: 7; }
+  .panel-west       { grid-row: 8; }
+  .panel-north-west { grid-row: 9; }
+}
